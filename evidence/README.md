@@ -51,10 +51,22 @@ Run it again and the artifact gets a new version. The earlier ones stay in its h
 
 [../shipping/scripts/ship.sh](../shipping/scripts/ship.sh) calls it for you when you set `EVIDENCE=<folder>`: after it opens the pull request, and before it moves main. If the upload fails, the ship stops.
 
-Five things to know:
+Four things to know:
 
 - Pull request artifacts are in public preview, so GitHub can still change them. Everyone who wants to see the Artifacts tab has to turn it on: profile picture, Feature preview, Pull Request Artifacts.
 - The pull request has to exist first. Until then the files stay in a folder on your machine.
 - It picks up `png`, `jpg`, `jpeg`, `gif`, `webp`, `webm`, `mp4` and `mov` files. The extension accepts up to 50 files at a time, 10 MB per image and 100 MB per video.
 - You need write access to the repository to upload files.
-- An earlier version of this script pushed the files to a branch called `evidence`. Keep that branch if old pull requests link to it.
+
+## Upgrading from the earlier version
+
+The earlier script pushed the files to a branch called `evidence`. If you copied it, replace these files and put your own changes back in:
+
+| File in this repo | What changed |
+|---|---|
+| [scripts/evidence.sh](scripts/evidence.sh) | Publishes an artifact, and takes the pull request as its second argument. |
+| [skills/verify/SKILL.md](skills/verify/SKILL.md) | Step 4 keeps the files in a folder and says when to publish them. |
+| [../shipping/scripts/ship.sh](../shipping/scripts/ship.sh) | `EVIDENCE=<folder>` publishes the folder. It calls `scripts/evidence.sh`, so keep the script at that path. |
+| [../shipping/pr-template.md](../shipping/pr-template.md) | "Verification" points to the Artifacts tab. |
+
+Keep the old `evidence` branch while pull requests still link to it.
