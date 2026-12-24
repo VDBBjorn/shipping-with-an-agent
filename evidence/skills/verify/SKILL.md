@@ -55,8 +55,14 @@ A shortcut only proves that the shortcut works.
 3. Take the screenshot or the output again.
 4. For a screen, repeat it in every language the app supports.
 5. Save screenshots and videos in one folder, with names that sort in order: `01-invoice-list.png`, `02-invoice-sent.png`.
+6. For a flow with clicks, also record a video of the whole flow.
 
-Push the folder with `scripts/evidence.sh <folder>` and keep the Markdown it prints. It goes into the pull request description under "Verification".
+Keep the folder outside the code branch, and put its absolute path in your reply. It goes on the pull request as an artifact called "Verification":
+
+- The pull request doesn't exist yet: `EVIDENCE=<folder> scripts/ship.sh <description>` publishes it when the change ships.
+- The pull request exists: `scripts/evidence.sh <folder> <pull request>` publishes it now, and prints the link. Run it again after a new check: it replaces the artifact with a new version.
+
+Look through the files before you publish them. Everyone who can read the repository can see them, so no real customer data and no secrets.
 
 ## 5. When a check fails
 
@@ -91,6 +97,8 @@ One line per place you checked:
 - PASS - <where>: <what you saw>, <the evidence>
 - FAIL - <where>: <what you saw>, <what you expected>
 - INCONCLUSIVE - <where>: <why it could not run>, <what covers it for now>
+
+Evidence: <the absolute path of the folder, or the link to the artifact>
 
 Not checked: <what is outside this check, such as production>
 ```

@@ -38,6 +38,7 @@ Running the checks on the developer's machine and recording the result on the co
 scripts/ship.sh <file with the pull request description>
 TITLE='Round the invoice total' scripts/ship.sh pr-body.md
 NO_PUSH=1 scripts/ship.sh
+EVIDENCE=/tmp/invoice-total scripts/ship.sh pr-body.md
 ```
 
 In order:
@@ -46,7 +47,7 @@ In order:
 2. **It rebases on main**, unless the branch already contains main. On a conflict it aborts the rebase and stops.
 3. **It works out which checks the change needs**, by giving the changed files to `select-checks.sh`.
 4. **It runs those checks locally**: the web build and tests, the .NET build and tests, and the end-to-end run.
-5. **It pushes the branch and opens or updates its pull request**, with your file as the description. The title is `TITLE`, or the subject of the branch's first commit.
+5. **It pushes the branch and opens or updates its pull request**, with your file as the description. The title is `TITLE`, or the subject of the branch's first commit. With `EVIDENCE=<folder>`, it also puts the screenshots and videos in that folder on the pull request, with [../evidence/scripts/evidence.sh](../evidence/scripts/evidence.sh). Copy that script to `scripts/` too if you use this.
 6. **It fast-forwards main** to that exact commit.
 7. **It records a sign-off**: a status on the commit that says which checks passed, and on which machine.
 
@@ -150,7 +151,7 @@ For a project with one developer I can live with that. With more people, turn on
 
 The script opens the pull request after the checks pass, so nobody reviews on it and no CI runs on it. What makes it worth keeping is the description.
 
-[pr-template.md](pr-template.md) has the six headings from the post. The agent fills them in and passes the file to `ship.sh`. The "Verification" part comes from the evidence step: the commands, the measurements, and the Markdown that [../evidence/scripts/evidence.sh](../evidence/scripts/evidence.sh) prints for the screenshots.
+[pr-template.md](pr-template.md) has the six headings from the post. The agent fills them in and passes the file to `ship.sh`. The "Verification" part comes from the evidence step: the commands, the measurements, and a pointer to the Artifacts tab, where [../evidence/scripts/evidence.sh](../evidence/scripts/evidence.sh) puts the screenshots and videos.
 
 ## What it costs
 

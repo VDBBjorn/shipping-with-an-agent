@@ -24,9 +24,16 @@ stop() {
 if [[ -z "${NO_PUSH:-}" && ! -f "${1:-}" ]]; then
   echo "usage: scripts/ship.sh <file with the pull request description>" >&2
   echo "       TITLE='...' sets the pull request title, NO_PUSH=1 only runs the checks" >&2
+  echo "       EVIDENCE=<folder> puts its screenshots and videos on the pull request" >&2
   exit 64
 fi
 body=""
+if [[ -n "${EVIDENCE:-}" ]]; then
+  [[ -d "$EVIDENCE" ]] || stop "EVIDENCE is not a folder: $EVIDENCE"
+  [[ -n "$(ls "$EVIDENCE")" ]] || stop "EVIDENCE is an empty folder: $EVIDENCE"
+  gh pr-artifact --help >/dev/null 2>&1 || stop "EVIDENCE needs the GitHub CLI extension: gh extension install github/gh-pr-artifact"
+  EVIDENCE=$(cd "$EVIDENCE" && pwd)
+fi
 [[ -z "${1:-}" ]] || body="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 
 cd "$(git rev-parse --show-toplevel)"
@@ -94,6 +101,7 @@ else
     --title "${TITLE:-$(git log --format=%s origin/main..HEAD | tail -1)}"
 fi
 pr=$(gh pr view "$branch" --json url -q .url)
+[[ -z "${EVIDENCE:-}" ]] || scripts/evidence.sh "$EVIDENCE" "$pr"
 
 git push origin "$sha:refs/heads/main"
 echo "ship: $sha is on main. The record: $pr"
