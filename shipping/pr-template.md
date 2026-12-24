@@ -38,4 +38,4 @@ Closes <link to the issue>
 - <where it was checked>: PASS / FAIL / INCONCLUSIVE, <what was seen>
 - Not checked: <what, and why>
 
-<The Markdown that scripts/evidence.sh printed.>
+Screenshots and videos: the "Verification" artifact on the Artifacts tab.

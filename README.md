@@ -119,7 +119,7 @@ A hook is a small script that runs before the agent uses a tool, and can refuse 
 
 - **[ship.sh](shipping/scripts/ship.sh)**: Rebase, select the checks, run them, push the branch, open the pull request, fast-forward main, sign off.
 - **[select-checks.sh](shipping/scripts/select-checks.sh)**: Reads the changed files and prints which checks to run. Anything it doesn't know runs everything.
-- **[evidence.sh](evidence/scripts/evidence.sh)**: Pushes screenshots and videos to a branch called `evidence` and prints the Markdown for the pull request.
+- **[evidence.sh](evidence/scripts/evidence.sh)**: Puts screenshots and videos on a pull request, as an artifact on its Artifacts tab.
 
 ### Templates and formats
 
